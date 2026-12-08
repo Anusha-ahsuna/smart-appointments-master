@@ -1,0 +1,24 @@
+{
+  "name": "smart-appointments",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Alder — a smart appointment and booking platform.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "seed": "npm run seed -w server",
+    "db:prepare": "npm run db:prepare -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
